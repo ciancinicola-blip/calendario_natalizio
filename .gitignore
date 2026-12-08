@@ -1,0 +1,33 @@
+# File temporanei e di backup (Linux / editor)
+*~
+*.bak
+*.tmp
+*.swp
+*.swo
+*.orig
+*.py
+
+# File di sistema (Linux / macOS / Windows)
+.directory
+.Trash-*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configurazioni editor e IDE
+.vscode/
+.idea/
+*.sublime-workspace
+
+# Log e file locali di test/bozza
+*.log
+bozze/
+test/
+*_locale.json
+*_backup.json
+
+# Variabili d'ambiente e token locali
+.env
+.env.*
+*.pem
+*.key
