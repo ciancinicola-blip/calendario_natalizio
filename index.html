@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario delle Feste | 8 Dicembre 2026 – 6 Gennaio 2027</title>
+  <style>
+    :root {
+      --bg-primary: #122620;
+      --bg-secondary: #173028;
+      --card-bg: #1b382f;
+      --card-hover: #22463b;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.22);
+      --berry: #b8332a;
+      --berry-soft: rgba(184, 51, 42, 0.25);
+      --text-main: #f4f1ea;
+      --text-muted: #b8c4bf;
+      --border-subtle: rgba(244, 241, 234, 0.12);
+
+      /* Category Colors */
+      --cat-famiglia: #3b82f6;
+      --cat-amici: #10b981;
+      --cat-sport: #f59e0b;
+      --cat-promemoria: #a855f7;
+      --cat-coppia: #ec4899;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      background-image: radial-gradient(circle at top right, #1c3b31 0%, var(--bg-primary) 60%);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Snow Canvas */
+    #snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.45);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); }
+      100% { transform: translateY(105vh) rotate(360deg); }
+    }
+
+    .app-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 1.75rem 1rem 2rem;
+      border-bottom: 1px solid var(--gold-soft);
+      margin-bottom: 1.75rem;
+    }
+
+    .badge-period {
+      display: inline-block;
+      background: var(--berry-soft);
+      border: 1px solid var(--berry);
+      color: #ffd6d3;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.35rem;
+    }
+
+    header p.subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 540px;
+      margin: 0 auto 1.25rem;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--bg-primary);
+      padding: 0.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .view-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .view-btn.active {
+      background: var(--gold);
+      color: var(--bg-primary);
+    }
+
+    .right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--gold-soft);
+      color: var(--text-main);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--card-bg);
+      border-color: var(--gold);
+    }
+
+    /* CORS / File Fallback Banner */
+    #fallback-banner {
+      display: none;
+      background: rgba(184, 51, 42, 0.2);
+      border: 1px solid var(--berry);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    #fallback-banner h3 {
+      color: #ffd6d3;
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    #fallback-banner p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-bottom: 0.9rem;
+    }
+
+    #fallback-banner code {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      color: var(--gold);
+    }
+
+    .file-upload-label {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--bg-primary);
+      font-weight: 700;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    #json-file-input {
+      display: none;
+    }
+
+    /* Stats Summary */
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-pill {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .stat-pill strong {
+      color: var(--gold);
+    }
+
+    /* Category Badges */
+    .cat-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .cat-famiglia { background-color: var(--cat-famiglia); }
+    .cat-amici { background-color: var(--cat-amici); }
+    .cat-sport { background-color: var(--cat-sport); }
+    .cat-promemoria { background-color: var(--cat-promemoria); }
+    .cat-coppia { background-color: var(--cat-coppia); }
+
+    .badge-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+
+    /* CALENDAR GRID VIEW */
+    .weekdays-header {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      background: rgba(0, 0, 0, 0.25);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .weekday-cell {
+      padding: 0.75rem 0.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+        .calendar-wrapper {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .day-cell {
+      min-width: 0;
+      overflow: hidden;
+      min-height: 118px;
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.5rem;
+      background: var(--card-bg);
+      cursor: pointer;
+      transition: background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .day-cell:nth-child(7n) {
+      border-right: none;
+    }
+
+    .day-cell:hover:not(.out-of-range) {
+      background: var(--card-hover);
+    }
+
+    .day-cell.out-of-range {
+      background: rgba(18, 38, 32, 0.65);
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .day-cell.is-holiday {
+      background: linear-gradient(180deg, rgba(184, 51, 42, 0.22) 0%, var(--card-bg) 100%);
+    }
+
+    .day-cell.is-free {
+      background: rgba(27, 56, 47, 0.55);
+    }
+
+    .day-cell.selected {
+      outline: 2px solid var(--gold);
+      outline-offset: -2px;
+    }
+
+    .day-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .day-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .day-month-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .holiday-label {
+      font-size: 0.65rem;
+      color: #ffb4ae;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .day-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-top: 0.15rem;
+      min-width: 0;
+    }
+
+    .event-pill {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.4rem;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+      max-width: 100%;
+      border-left: 3px solid transparent;
+    }
+
+    .event-pill .cat-dot {
+      vertical-align: middle;
+      margin-right: 0.25rem;
+    }
+
+    .event-pill.border-famiglia { border-left-color: var(--cat-famiglia); }
+    .event-pill.border-amici { border-left-color: var(--cat-amici); }
+    .event-pill.border-sport { border-left-color: var(--cat-sport); }
+    .event-pill.border-promemoria { border-left-color: var(--cat-promemoria); }
+    .event-pill.border-coppia { border-left-color: var(--cat-coppia); }
+
+    .free-label {
+      font-size: 0.72rem;
+      color: rgba(184, 196, 191, 0.45);
+      font-style: italic;
+      margin-top: auto;
+    }
+
+    /* Day Detail Drawer / Panel below Grid */
+    #day-detail-panel {
+      margin-top: 1.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--gold-soft);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .detail-header h2 {
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+
+    /* AGENDA / TIMELINE VIEW */
+    .agenda-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .chip-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--gold);
+      color: var(--bg-primary);
+      border-color: var(--gold);
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input {
+      accent-color: var(--gold);
+      width: 16px;
+      height: 16px;
+    }
+
+    .agenda-day-block {
+      margin-bottom: 1.5rem;
+    }
+
+    .agenda-day-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .holiday-badge {
+      background: var(--berry);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .event-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.65rem;
+      transition: transform 0.15s ease;
+    }
+
+    .event-card:hover {
+      transform: translateX(3px);
+    }
+
+    .event-card.card-famiglia { border-left-color: var(--cat-famiglia); }
+    .event-card.card-amici { border-left-color: var(--cat-amici); }
+    .event-card.card-sport { border-left-color: var(--cat-sport); }
+    .event-card.card-promemoria { border-left-color: var(--cat-promemoria); }
+    .event-card.card-coppia { border-left-color: var(--cat-coppia); }
+
+    .event-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .event-time {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .event-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+
+    .event-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .free-day-card {
+      background: rgba(27, 56, 47, 0.35);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-style: italic;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer code {
+      color: var(--gold);
+    }
+
+    @media (max-width: 768px) {
+      .day-cell {
+        min-height: 82px;
+        padding: 0.35rem;
+      }
+      .event-pill {
+        font-size: 0.65rem;
+        padding: 0.15rem 0.25rem;
+      }
+      .weekday-cell {
+        font-size: 0.72rem;
+        padding: 0.5rem 0.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <div class="app-wrapper">
+    <header>
+      <div class="badge-period">8 Dicembre 2026 – 6 Gennaio 2027</div>
+      <h1>🎄 Calendario delle Feste</h1>
+      <p class="subtitle">Programma completo di famiglia, amici, sport e appuntamenti natalizi</p>
+    </header>
+
+    <!-- Fallback CORS per apertura locale file:// -->
+    <div id="fallback-banner">
+      <h3>⚠️ Apertura diretta da file locale rilevata</h3>
+      <p>
+        Per motivi di sicurezza (CORS), il browser blocca il caricamento automatico di <code>eventi.json</code> via <code>file://</code>.<br />
+        Avvia un server locale (es. <code>python3 -m http.server</code>) oppure seleziona manualmente il file <code>eventi.json</code> qui sotto:
+      </p>
+      <label for="json-file-input" class="file-upload-label">📂 Carica eventi.json</label>
+      <input type="file" id="json-file-input" accept=".json,application/json" />
+    </div>
+
+    <!-- Barra Controlli -->
+    <div class="controls-bar">
+      <div class="view-toggle" role="tablist">
+        <button class="view-btn active" id="btn-grid-view" role="tab" aria-selected="true">📅 Griglia Calendario</button>
+        <button class="view-btn" id="btn-agenda-view" role="tab" aria-selected="false">📋 Vista Agenda</button>
+      </div>
+
+      <div class="right-controls">
+        <button class="btn-outline" id="btn-toggle-snow" title="Attiva/Disattiva neve">❄️ Neve: ON</button>
+      </div>
+    </div>
+
+    <!-- Riepilogo rapido -->
+    <div class="stats-strip" id="stats-strip"></div>
+
+    <!-- VISTA 1: GRIGLIA CALENDARIO -->
+    <section id="grid-view-section">
+      <div class="calendar-wrapper">
+        <div class="weekdays-header">
+          <div class="weekday-cell">Lun</div>
+          <div class="weekday-cell">Mar</div>
+          <div class="weekday-cell">Mer</div>
+          <div class="weekday-cell">Gio</div>
+          <div class="weekday-cell">Ven</div>
+          <div class="weekday-cell">Sab</div>
+          <div class="weekday-cell">Dom</div>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+
+      <div id="day-detail-panel">
+        <div class="detail-header">
+          <h2 id="detail-date-title">Seleziona un giorno sul calendario</h2>
+          <span id="detail-holiday-tag"></span>
+        </div>
+        <div id="detail-events-list"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: AGENDA / TIMELINE -->
+    <section id="agenda-view-section" class="hidden">
+      <div class="agenda-filters">
+        <div class="filter-chips" id="category-filters">
+          <button class="chip-btn active" data-cat="tutti">Tutti</button>
+          <button class="chip-btn" data-cat="famiglia"><span class="cat-dot cat-famiglia"></span>Famiglia</button>
+          <button class="chip-btn" data-cat="amici"><span class="cat-dot cat-amici"></span>Amici</button>
+          <button class="chip-btn" data-cat="coppia"><span class="cat-dot cat-coppia"></span>Coppia</button>
+          <button class="chip-btn" data-cat="sport"><span class="cat-dot cat-sport"></span>Sport</button>
+          <button class="chip-btn" data-cat="promemoria"><span class="cat-dot cat-promemoria"></span>Promemoria</button>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="chk-show-free" />
+          Mostra anche giorni liberi
+        </label>
+      </div>
+
+      <div id="agenda-list"></div>
+    </section>
+
+    <footer>
+      Dati separati in <code>eventi.json</code> · Pronto per GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    // Configurazione festività italiane nel periodo
+    const HOLIDAYS = {
+      "2026-12-08": "Immacolata Concezione",
+      "2026-12-25": "Natale",
+      "2026-12-26": "Santo Stefano",
+      "2027-01-01": "Capodanno",
+      "2027-01-06": "Epifania"
+    };
+
+    const DAYS_IT = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+    const MONTHS_IT = ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"];
+    const MONTHS_SHORT = ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"];
+
+    let allEvents = [];
+    let selectedDateStr = "2026-12-25";
+    let activeCategory = "tutti";
+    let showFreeDays = false;
+    let snowEnabled = true;
+
+    // Genera tutti i 30 giorni dall'8 Dicembre 2026 al 6 Gennaio 2027
+    function generateDateRange() {
+      const dates = [];
+      const start = new Date(2026, 11, 8); // 8 Dic 2026
+      const end = new Date(2027, 0, 6);    // 6 Gen 2027
+      let dayIndex = 0;
+      while (true) {
+        const curr = new Date(2026, 11, 8 + dayIndex);
+        if (curr > end) break;
+        const y = curr.getFullYear();
+        const m = String(curr.getMonth() + 1).padStart(2, "0");
+        const d = String(curr.getDate()).padStart(2, "0");
+        dates.push({
+          iso: `${y}-${m}-${d}`,
+          dateObj: curr,
+          dayNum: curr.getDate(),
+          monthIdx: curr.getMonth(),
+          weekdayIdx: curr.getDay()
+        });
+        dayIndex++;
+      }
+      return dates;
+    }
+
+    const RANGE_DATES = generateDateRange();
+
+    function formatFullDateIT(isoStr) {
+      const [y, m, d] = isoStr.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      return `${DAYS_IT[dt.getDay()]} ${d} ${MONTHS_IT[m - 1]} ${y}`;
+    }
+
+    function escapeHTML(str) {
+      if (!str) return "";
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // Neve animata
+    function initSnow() {
+      const container = document.getElementById("snow-container");
+      container.innerHTML = "";
+      for (let i = 0; i < 28; i++) {
+        const flake = document.createElement("div");
+        flake.className = "snowflake";
+        flake.textContent = "❄";
+        flake.style.left = Math.random() * 100 + "vw";
+        flake.style.fontSize = (Math.random() * 12 + 10) + "px";
+        flake.style.animationDuration = (Math.random() * 8 + 7) + "s";
+        flake.style.animationDelay = (Math.random() * 5) + "s";
+        container.appendChild(flake);
+      }
+    }
+
+    document.getElementById("btn-toggle-snow").addEventListener("click", (e) => {
+      snowEnabled = !snowEnabled;
+      const container = document.getElementById("snow-container");
+      container.style.display = snowEnabled ? "block" : "none";
+      e.target.textContent = snowEnabled ? "❄️ Neve: ON" : "❄️ Neve: OFF";
+    });
+
+    // Switch Viste
+    const btnGrid = document.getElementById("btn-grid-view");
+    const btnAgenda = document.getElementById("btn-agenda-view");
+    const secGrid = document.getElementById("grid-view-section");
+    const secAgenda = document.getElementById("agenda-view-section");
+
+    btnGrid.addEventListener("click", () => {
+      btnGrid.classList.add("active");
+      btnAgenda.classList.remove("active");
+      secGrid.classList.remove("hidden");
+      secAgenda.classList.add("hidden");
+    });
+
+    btnAgenda.addEventListener("click", () => {
+      btnAgenda.classList.add("active");
+      btnGrid.classList.remove("active");
+      secAgenda.classList.remove("hidden");
+      secGrid.classList.add("hidden");
+    });
+
+    // Filtri Agenda
+    document.getElementById("category-filters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip-btn");
+      if (!btn) return;
+      document.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.cat;
+      renderAgenda();
+    });
+
+    document.getElementById("chk-show-free").addEventListener("change", (e) => {
+      showFreeDays = e.target.checked;
+      renderAgenda();
+    });
+
+    // Render Stats
+    function renderStats() {
+      const busyDays = new Set(allEvents.map(e => e.data)).size;
+      const freeDays = RANGE_DATES.length - busyDays;
+      document.getElementById("stats-strip").innerHTML = `
+        <div class="stat-pill">Periodo: <strong>30 giorni</strong></div>
+        <div class="stat-pill">Impegni totali: <strong>${allEvents.length}</strong></div>
+        <div class="stat-pill">Giorni impegnati: <strong>${busyDays}</strong></div>
+        <div class="stat-pill">Giorni liberi: <strong>${freeDays}</strong></div>
+      `;
+    }
+
+    // Render Card Evento
+    function buildEventCardHTML(ev) {
+      const cat = ev.categoria || "famiglia";
+      const catLabel = cat.charAt(0).toUpperCase() + cat.slice(1);
+      return `
+        <div class="event-card card-${escapeHTML(cat)}">
+          <div class="event-card-top">
+            <span class="event-time">🕒 ${escapeHTML(ev.orario)}</span>
+            <span class="badge-cat"><span class="cat-dot cat-${escapeHTML(cat)}"></span>${escapeHTML(catLabel)}</span>
+          </div>
+          <div class="event-title">${escapeHTML(ev.titolo)}</div>
+          <div class="event-meta">
+            ${ev.luogo ? `<div>📍 ${escapeHTML(ev.luogo)}</div>` : ""}
+            ${ev.note ? `<div>📝 ${escapeHTML(ev.note)}</div>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    // Render Dettaglio Giorno selezionato in Griglia
+    function renderDayDetail(isoStr) {
+      selectedDateStr = isoStr;
+      document.querySelectorAll(".day-cell").forEach(c => {
+        c.classList.toggle("selected", c.dataset.date === isoStr);
+      });
+
+      const titleEl = document.getElementById("detail-date-title");
+      const holTagEl = document.getElementById("detail-holiday-tag");
+      const listEl = document.getElementById("detail-events-list");
+
+      titleEl.textContent = formatFullDateIT(isoStr);
+      if (HOLIDAYS[isoStr]) {
+        holTagEl.innerHTML = `<span class="holiday-badge">🎉 ${escapeHTML(HOLIDAYS[isoStr])}</span>`;
+      } else {
+        holTagEl.innerHTML = "";
+      }
+
+      const dayEvents = allEvents.filter(e => e.data === isoStr);
+      if (dayEvents.length === 0) {
+        listEl.innerHTML = `<div class="free-day-card">Nessun impegno programmato per questa giornata. Giornata libera! ✨</div>`;
+      } else {
+        listEl.innerHTML = dayEvents.map(buildEventCardHTML).join("");
+      }
+    }
+
+    // Render Griglia Calendario (Lun-Dom)
+    function renderCalendarGrid() {
+      const grid = document.getElementById("calendar-grid");
+      grid.innerHTML = "";
+
+      // L'8 Dicembre 2026 è Martedì -> serve 1 cella vuota iniziale (Lunedì 7 Dic)
+      // Il 6 Gennaio 2027 è Mercoledì -> servono 4 celle vuote finali (Gio 7 - Dom 10 Gen)
+      // Calcolo offset con data in UTC/mezzanotte locale esplicita per evitare slittamenti
+      const startOffset = 1; // 8 Dicembre 2026 è Martedì -> 1 cella vuota (Lunedì 7 Dic)
+      const lastDayObj = RANGE_DATES[RANGE_DATES.length - 1].dateObj; // 6 Gen 2027 = Mercoledì (indice 2)
+      const endOffset = 6 - ((lastDayObj.getDay() + 6) % 7); // 4 celle vuote (Gio 7 - Dom 10 Gen)
+
+      for (let i = 0; i < startOffset; i++) {
+        const emptyCell = document.createElement("div");
+        emptyCell.className = "day-cell out-of-range";
+        grid.appendChild(emptyCell);
+      }
+
+      RANGE_DATES.forEach(d => {
+        const dayEvents = allEvents.filter(e => e.data === d.iso);
+        const isHoliday = Boolean(HOLIDAYS[d.iso]);
+        const cell = document.createElement("div");
+        cell.className = "day-cell";
+        cell.dataset.date = d.iso;
+
+        if (isHoliday) cell.classList.add("is-holiday");
+        if (dayEvents.length === 0) cell.classList.add("is-free");
+        if (d.iso === selectedDateStr) cell.classList.add("selected");
+
+        const showMonth = d.dayNum === 8 && d.monthIdx === 11 || d.dayNum === 1;
+        const pillsHTML = dayEvents.map(ev => `
+          <div class="event-pill border-${escapeHTML(ev.categoria)}" title="${escapeHTML(ev.orario)} - ${escapeHTML(ev.titolo)}">
+            <span class="cat-dot cat-${escapeHTML(ev.categoria)}"></span>
+            <span>${escapeHTML(ev.titolo)}</span>
+          </div>
+        `).join("");
+
+        cell.innerHTML = `
+          <div class="day-top">
+            <span class="day-num">${d.dayNum}</span>
+            ${showMonth ? `<span class="day-month-tag">${MONTHS_SHORT[d.monthIdx]}</span>` : ""}
+          </div>
+          ${isHoliday ? `<div class="holiday-label">${escapeHTML(HOLIDAYS[d.iso])}</div>` : ""}
+          <div class="day-pills">${pillsHTML}</div>
+          ${dayEvents.length === 0 ? `<div class="free-label">Libero</div>` : ""}
+        `;
+
+        cell.addEventListener("click", () => renderDayDetail(d.iso));
+        grid.appendChild(cell);
+      });
+
+      for (let i = 0; i < endOffset; i++) {
+        const emptyCell = document.createElement("div");
+        emptyCell.className = "day-cell out-of-range";
+        grid.appendChild(emptyCell);
+      }
+    }
+
+    // Render Vista Agenda
+    function renderAgenda() {
+      const container = document.getElementById("agenda-list");
+      container.innerHTML = "";
+
+      RANGE_DATES.forEach(d => {
+        let dayEvents = allEvents.filter(e => e.data === d.iso);
+        if (activeCategory !== "tutti") {
+          dayEvents = dayEvents.filter(e => e.categoria === activeCategory);
+        }
+
+        if (dayEvents.length === 0 && !showFreeDays) return;
+
+        const block = document.createElement("div");
+        block.className = "agenda-day-block";
+
+        const holidayHTML = HOLIDAYS[d.iso]
+          ? `<span class="holiday-badge">${escapeHTML(HOLIDAYS[d.iso])}</span>`
+          : "";
+
+        let contentHTML = "";
+        if (dayEvents.length === 0) {
+          contentHTML = `<div class="free-day-card">Nessun impegno in questa categoria — Giorno libero</div>`;
+        } else {
+          contentHTML = dayEvents.map(buildEventCardHTML).join("");
+        }
+
+        block.innerHTML = `
+          <div class="agenda-day-title">
+            <span>✨ ${formatFullDateIT(d.iso)}</span>
+            ${holidayHTML}
+          </div>
+          ${contentHTML}
+        `;
+        container.appendChild(block);
+      });
+
+      if (!container.innerHTML) {
+        container.innerHTML = `<div class="free-day-card">Nessun evento trovato per il filtro selezionato.</div>`;
+      }
+    }
+
+    function bootstrapApp(data) {
+      allEvents = [...data].sort((a, b) => a.data.localeCompare(b.data));
+      document.getElementById("fallback-banner").style.display = "none";
+      renderStats();
+      renderCalendarGrid();
+      renderDayDetail(selectedDateStr);
+      renderAgenda();
+    }
+
+    // Caricamento manuale via input file (fallback per file://)
+    document.getElementById("json-file-input").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          bootstrapApp(parsed);
+        } catch (err) {
+          alert("Errore nella lettura del file JSON. Verifica che la sintassi sia valida.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Avvio iniziale
+    initSnow();
+    fetch("eventi.json?v=" + Date.now())
+      .then(res => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(data => bootstrapApp(data))
+      .catch(() => {
+        // Mostra banner fallback e inizializza comunque la griglia vuota di 30 giorni
+        document.getElementById("fallback-banner").style.display = "block";
+        renderStats();
+        renderCalendarGrid();
+        renderDayDetail(selectedDateStr);
+        renderAgenda();
+      });
+  </script>
+</body>
+</html>
