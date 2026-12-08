@@ -24,6 +24,30 @@
     "categoria": "famiglia"
   },
   {
+    "data": "2026-12-10",
+    "orario": "Tutto il giorno",
+    "titolo": "Lavoro a Sant'Agata",
+    "luogo": "Sant'Agata Bolognese",
+    "note": "Trasferta di lavoro a Sant'Agata Bolognese.",
+    "categoria": "lavoro"
+  },
+  {
+    "data": "2026-12-10",
+    "orario": "20:30 – 23:00",
+    "titolo": "Cena Aziendale",
+    "luogo": "Sant'Agata Bolognese",
+    "note": "Cena aziendale a Sant'Agata.",
+    "categoria": "lavoro"
+  },
+  {
+    "data": "2026-12-11",
+    "orario": "Tutto il giorno",
+    "titolo": "Lavoro a Sant'Agata",
+    "luogo": "Sant'Agata Bolognese",
+    "note": "Trasferta di lavoro a Sant'Agata Bolognese.",
+    "categoria": "lavoro"
+  },
+  {
     "data": "2026-12-14",
     "orario": "Tutto il giorno",
     "titolo": "Sara a Roma",
@@ -192,19 +216,27 @@
     "categoria": "amici"
   },
   {
-    "data": "2027-01-10",
+    "data": "2027-01-12",
     "orario": "Tutto il giorno",
-    "titolo": "Lavoro a Sant'Agata",
+    "titolo": "Lavoro Sant'Agata",
     "luogo": "Sant'Agata Bolognese",
-    "note": "Trasferta di lavoro a Sant'Agata Bolognese.",
+    "note": "Prenotato da Paola.",
     "categoria": "lavoro"
   },
   {
-    "data": "2027-01-11",
+    "data": "2027-01-13",
     "orario": "Tutto il giorno",
-    "titolo": "Lavoro a Sant'Agata",
+    "titolo": "Lavoro Sant'Agata",
     "luogo": "Sant'Agata Bolognese",
-    "note": "Trasferta di lavoro a Sant'Agata Bolognese.",
+    "note": "Prenotato da Paola.",
+    "categoria": "lavoro"
+  },
+  {
+    "data": "2027-01-14",
+    "orario": "Tutto il giorno",
+    "titolo": "Lavoro Sant'Agata",
+    "luogo": "Sant'Agata Bolognese",
+    "note": "Prenotato da Paola.",
     "categoria": "lavoro"
   }
 ]
