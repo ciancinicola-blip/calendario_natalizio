@@ -9,11 +9,27 @@
   },
   {
     "data": "2026-12-09",
+    "orario": "07:00 – 08:00",
+    "titolo": "Nuoto",
+    "luogo": "",
+    "note": "Allenamento di nuoto.",
+    "categoria": "sport"
+  },
+  {
+    "data": "2026-12-09",
     "orario": "12:30 – 13:00",
     "titolo": "Chiamare Cannavacciuolo Bistrot Torino",
     "luogo": "Via Umberto Cosmo, 6, 10131 Torino TO",
     "note": "Chiamare per prenotare/bloccare cena per Sara. Tel: 011 839 9893",
     "categoria": "promemoria"
+  },
+  {
+    "data": "2026-12-09",
+    "orario": "18:30 – 19:15",
+    "titolo": "Ecografia piede sx",
+    "luogo": "Medical Lab, Corso Filippo Turati, 15/F, Torino TO",
+    "note": "Ecografia al piede sinistro presso Medical Lab.",
+    "categoria": "salute"
   },
   {
     "data": "2026-12-09",
