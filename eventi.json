@@ -1,209 +1,202 @@
-{
-  "updated_at": "2026-12-09T21:50:00+01:00",
-  "timezone": "Europe/Rome",
-  "events": [
-    {
-      "title": "Nuoto",
-      "start": "2026-12-09T07:00:00+01:00",
-      "end": "2026-12-09T08:00:00+01:00",
-      "all_day": false,
-      "location": "",
-      "description": "Allenamento di nuoto."
-    },
-    {
-      "title": "Ecografia piede sx",
-      "start": "2026-12-09T18:30:00+01:00",
-      "end": "2026-12-09T19:15:00+01:00",
-      "all_day": false,
-      "location": "Medical Lab, Corso Filippo Turati, 15/F, Torino TO",
-      "description": "Ecografia al piede sinistro presso Medical Lab."
-    },
-    {
-      "title": "Sara è via",
-      "start": "2026-12-09T19:00:00+01:00",
-      "end": "2026-12-09T23:00:00+01:00",
-      "all_day": false,
-      "location": "",
-      "description": ""
-    },
-    {
-      "title": "Lavoro a Sant'Agata",
-      "start": "2026-12-10",
-      "end": "2026-12-12",
-      "all_day": true,
-      "location": "Sant'Agata Bolognese",
-      "description": "Trasferta di lavoro a Sant'Agata Bolognese."
-    },
-    {
-      "title": "Cena Aziendale",
-      "start": "2026-12-10T20:30:00+01:00",
-      "end": "2026-12-10T23:00:00+01:00",
-      "all_day": false,
-      "location": "Sant'Agata Bolognese",
-      "description": "Cena aziendale a Sant'Agata."
-    },
-    {
-      "title": "Sara a Roma",
-      "start": "2026-12-14",
-      "end": "2026-12-18",
-      "all_day": true,
-      "location": "Roma",
-      "description": "Sara a Roma dal 14 al 17 dicembre."
-    },
-    {
-      "title": "Risonanza magnetica piede sinistro",
-      "start": "2026-12-17T17:30:00+01:00",
-      "end": "2026-12-17T18:30:00+01:00",
-      "all_day": false,
-      "location": "CIDIMU, Via Legnano 23, Torino",
-      "description": "Accesso diretto tramite My Marsh da attivare."
-    },
-    {
-      "title": "Federico a dormire da noi",
-      "start": "2026-12-21",
-      "end": "2026-12-22",
-      "all_day": true,
-      "location": "",
-      "description": ""
-    },
-    {
-      "title": "Visita di controllo piede sinistro (Dott. Suraci)",
-      "start": "2026-12-21T18:00:00+01:00",
-      "end": "2026-12-21T19:00:00+01:00",
-      "all_day": false,
-      "location": "",
-      "description": "Visita di controllo post risonanza magnetica al piede sinistro con Dottor Suraci."
-    },
-    {
-      "title": "Balletto al Regio",
-      "start": "2026-12-21T20:30:00+01:00",
-      "end": "2026-12-21T23:00:00+01:00",
-      "all_day": false,
-      "location": "Teatro Regio, Piazza Castello, 215, 10124 Torino TO",
-      "description": ""
-    },
-    {
-      "title": "Cena con amici da Clancy's",
-      "start": "2026-12-22T20:30:00+01:00",
-      "end": "2026-12-22T23:00:00+01:00",
-      "all_day": false,
-      "location": "Clancy's, Rivoli",
-      "description": ""
-    },
-    {
-      "title": "Fare gli auguri a Marco Milan",
-      "start": "2026-12-24",
-      "end": "2026-12-25",
-      "all_day": true,
-      "location": "",
-      "description": ""
-    },
-    {
-      "title": "Cena dai nonni",
-      "start": "2026-12-24T19:00:00+01:00",
-      "end": "2026-12-25T00:00:00+01:00",
-      "all_day": false,
-      "location": "Via Barletta, Torino",
-      "description": ""
-    },
-    {
-      "title": "Natale in famiglia",
-      "start": "2026-12-25",
-      "end": "2026-12-26",
-      "all_day": true,
-      "location": "",
-      "description": ""
-    },
-    {
-      "title": "Tutti da Liliana",
-      "start": "2026-12-26",
-      "end": "2026-12-27",
-      "all_day": true,
-      "location": "",
-      "description": ""
-    },
-    {
-      "title": "Colazione da Liliana",
-      "start": "2026-12-27T09:30:00+01:00",
-      "end": "2026-12-27T11:00:00+01:00",
-      "all_day": false,
-      "location": "",
-      "description": ""
-    },
-    {
-      "title": "Cena da Dino per compleanno (Da confermare)",
-      "start": "2026-12-27T20:30:00+01:00",
-      "end": "2026-12-27T23:00:00+01:00",
-      "all_day": false,
-      "location": "",
-      "description": "Evento in famiglia con amici - ancora da confermare."
-    },
-    {
-      "title": "Fare gli auguri a Fabrizio Puglisi",
-      "start": "2026-12-28",
-      "end": "2026-12-29",
-      "all_day": true,
-      "location": "",
-      "description": ""
-    },
-    {
-      "title": "Cena con Ottavio e amici da Scannabue",
-      "start": "2026-12-28",
-      "end": "2026-12-29",
-      "all_day": true,
-      "location": "Scannabue, Torino",
-      "description": "Cena con Ottavio e amici da Scannabue."
-    },
-    {
-      "title": "Fenya arriva a Torino / Biagio parte da Torino",
-      "start": "2026-12-29",
-      "end": "2026-12-30",
-      "all_day": true,
-      "location": "Torino",
-      "description": ""
-    },
-    {
-      "title": "Reservation at Lo Straniero",
-      "start": "2026-12-29T19:45:00+01:00",
-      "end": "2026-12-29T20:45:00+01:00",
-      "all_day": false,
-      "location": "Lo Straniero, Via Giuseppe Maria Bonzanigo, 2, 10144 Torino TO",
-      "description": "Prenotazione per 2 persone."
-    },
-    {
-      "title": "Capodanno a casa di Dani",
-      "start": "2026-12-31T20:30:00+01:00",
-      "end": "2027-01-01T02:00:00+01:00",
-      "all_day": false,
-      "location": "Casa di Dani",
-      "description": "Famiglia e amici."
-    },
-    {
-      "title": "Riposo",
-      "start": "2027-01-01",
-      "end": "2027-01-02",
-      "all_day": true,
-      "location": "",
-      "description": ""
-    },
-    {
-      "title": "Cena con amici (Iaccio e Cerabona) - Da organizzare",
-      "start": "2027-01-05T20:30:00+01:00",
-      "end": "2027-01-05T23:00:00+01:00",
-      "all_day": false,
-      "location": "",
-      "description": "Tutta da organizzare.",
-      "attendees": [
-        "sara.alberti1979@gmail.com"
-      ]
-    },
-    {
-      "title": "Festa compleanno Paola",
-      "start": "2027-01-06T19:00:00+01:00",
-      "end": "2027-01-07T00:00:00+01:00",
-      "all_day": false,
-      "location": "",
-      "description": ""
-    }
-  ]
-}
+[
+  {
+    "data": "2026-12-09",
+    "orario": "07:00 – 08:00",
+    "categoria": "sport",
+    "titolo": "Nuoto",
+    "luogo": "",
+    "note": "Allenamento di nuoto."
+  },
+  {
+    "data": "2026-12-09",
+    "orario": "18:30 – 19:15",
+    "categoria": "salute",
+    "titolo": "Ecografia piede sx",
+    "luogo": "Medical Lab, Corso Filippo Turati, 15/F, Torino TO",
+    "note": "Ecografia al piede sinistro presso Medical Lab."
+  },
+  {
+    "data": "2026-12-09",
+    "orario": "19:00 – 23:00",
+    "categoria": "famiglia",
+    "titolo": "Sara è via",
+    "luogo": "",
+    "note": ""
+  },
+  {
+    "data": "2026-12-10",
+    "orario": "Tutto il giorno",
+    "categoria": "lavoro",
+    "titolo": "Lavoro a Sant'Agata",
+    "luogo": "Sant'Agata Bolognese",
+    "note": "Trasferta di lavoro a Sant'Agata Bolognese."
+  },
+  {
+    "data": "2026-12-10",
+    "orario": "20:30 – 23:00",
+    "categoria": "lavoro",
+    "titolo": "Cena Aziendale",
+    "luogo": "Sant'Agata Bolognese",
+    "note": "Cena aziendale a Sant'Agata."
+  },
+  {
+    "data": "2026-12-14",
+    "orario": "Tutto il giorno",
+    "categoria": "famiglia",
+    "titolo": "Sara a Roma",
+    "luogo": "Roma",
+    "note": "Sara a Roma dal 14 al 17 dicembre."
+  },
+  {
+    "data": "2026-12-17",
+    "orario": "17:30 – 18:30",
+    "categoria": "salute",
+    "titolo": "Risonanza magnetica piede sinistro",
+    "luogo": "CIDIMU, Via Legnano 23, Torino",
+    "note": "Accesso diretto tramite My Marsh da attivare."
+  },
+  {
+    "data": "2026-12-21",
+    "orario": "Tutto il giorno",
+    "categoria": "famiglia",
+    "titolo": "Federico a dormire da noi",
+    "luogo": "",
+    "note": ""
+  },
+  {
+    "data": "2026-12-21",
+    "orario": "18:00 – 19:00",
+    "categoria": "salute",
+    "titolo": "Visita di controllo piede sinistro (Dott. Suraci)",
+    "luogo": "",
+    "note": "Visita di controllo post risonanza magnetica al piede sinistro con Dottor Suraci."
+  },
+  {
+    "data": "2026-12-21",
+    "orario": "20:30 – 23:00",
+    "categoria": "famiglia",
+    "titolo": "Balletto al Regio",
+    "luogo": "Teatro Regio, Piazza Castello, 215, 10124 Torino TO",
+    "note": ""
+  },
+  {
+    "data": "2026-12-22",
+    "orario": "20:30 – 23:00",
+    "categoria": "amici",
+    "titolo": "Cena con amici da Clancy's",
+    "luogo": "Clancy's, Rivoli",
+    "note": ""
+  },
+  {
+    "data": "2026-12-24",
+    "orario": "Tutto il giorno",
+    "categoria": "promemoria",
+    "titolo": "Fare gli auguri a Marco Milan",
+    "luogo": "",
+    "note": ""
+  },
+  {
+    "data": "2026-12-24",
+    "orario": "19:00 – 00:00",
+    "categoria": "famiglia",
+    "titolo": "Cena dai nonni",
+    "luogo": "Via Barletta, Torino",
+    "note": ""
+  },
+  {
+    "data": "2026-12-25",
+    "orario": "Tutto il giorno",
+    "categoria": "famiglia",
+    "titolo": "Natale in famiglia",
+    "luogo": "",
+    "note": ""
+  },
+  {
+    "data": "2026-12-26",
+    "orario": "Tutto il giorno",
+    "categoria": "famiglia",
+    "titolo": "Tutti da Liliana",
+    "luogo": "",
+    "note": ""
+  },
+  {
+    "data": "2026-12-27",
+    "orario": "09:30 – 11:00",
+    "categoria": "famiglia",
+    "titolo": "Colazione da Liliana",
+    "luogo": "",
+    "note": ""
+  },
+  {
+    "data": "2026-12-27",
+    "orario": "20:30 – 23:00",
+    "categoria": "amici",
+    "titolo": "Cena da Dino per compleanno (Da confermare)",
+    "luogo": "",
+    "note": "Evento in famiglia con amici - ancora da confermare."
+  },
+  {
+    "data": "2026-12-28",
+    "orario": "Tutto il giorno",
+    "categoria": "promemoria",
+    "titolo": "Fare gli auguri a Fabrizio Puglisi",
+    "luogo": "",
+    "note": ""
+  },
+  {
+    "data": "2026-12-28",
+    "orario": "19:30 – 22:00",
+    "categoria": "amici",
+    "titolo": "Cena con Ottavio e amici da Scannabue",
+    "luogo": "Scannabue, Torino",
+    "note": "Cena con Ottavio e amici da Scannabue."
+  },
+  {
+    "data": "2026-12-29",
+    "orario": "Tutto il giorno",
+    "categoria": "famiglia",
+    "titolo": "Fenya arriva a Torino / Biagio parte da Torino",
+    "luogo": "Torino",
+    "note": ""
+  },
+  {
+    "data": "2026-12-29",
+    "orario": "19:45 – 21:45",
+    "categoria": "coppia",
+    "titolo": "Cena con Sara da Lo Straniero",
+    "luogo": "Lo Straniero, Via Giuseppe Maria Bonzanigo, 2, 10144 Torino TO",
+    "note": "Prenotazione per 2 persone."
+  },
+  {
+    "data": "2026-12-31",
+    "orario": "20:30 – 02:00",
+    "categoria": "amici",
+    "titolo": "Capodanno a casa di Dani",
+    "luogo": "Casa di Dani",
+    "note": "Famiglia e amici."
+  },
+  {
+    "data": "2027-01-01",
+    "orario": "Tutto il giorno",
+    "categoria": "sport",
+    "titolo": "Riposo",
+    "luogo": "",
+    "note": ""
+  },
+  {
+    "data": "2027-01-05",
+    "orario": "20:30 – 23:00",
+    "categoria": "amici",
+    "titolo": "Cena con amici (Iaccio e Cerabona) - Da organizzare",
+    "luogo": "",
+    "note": "Tutta da organizzare. Invitata Sara Alberti."
+  },
+  {
+    "data": "2027-01-06",
+    "orario": "19:00 – 00:00",
+    "categoria": "amici",
+    "titolo": "Festa compleanno Paola",
+    "luogo": "",
+    "note": ""
+  }
+]
